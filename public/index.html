@@ -11,35 +11,14 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f4f8,#0c0e13);--card:light-dark(#ffffff,#171a22);--ink:light-dark(#12141a,#eef0f5);--mut:light-dark(#646b7a,#9299a8);--line:light-dark(#e4e6ee,#262a35);--pri:#2f5bff;--hot:#ff5a36;--ok:#12a36d;--track:light-dark(#eceef4,#232733)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-.app{max-width:560px;margin:0 auto;min-height:100vh;padding:0 16px 96px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/auth.css">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
-<style>
-#login{display:none;min-height:100vh;gap:24px;background:var(--pri);color:#fff;padding:48px 24px calc(32px + env(safe-area-inset-bottom));align-content:space-between;justify-items:center;text-align:center}
-body.out #login{display:grid}body.out .app,body.out nav,body.out .fab{display:none!important}
-#login h1{font-size:40px;line-height:1.05;margin:12px 0 8px;font-weight:800}
-#login p{margin:0 auto;max-width:30ch;opacity:.9;font-size:17px}
-#login .art{width:min(40vw,150px)}
-#l-form{display:grid;gap:10px;width:min(100%,360px)}
-#l-form .seg{background:rgba(255,255,255,.18)}#l-form .seg span{color:#fff}#l-form .seg input:checked+span{background:#fff;color:var(--pri)}
-.lin{min-height:52px;border-radius:14px;border:0;padding:12px 16px;font-size:16px;background:#fff;color:#12141a}
-#l-go{min-height:56px;border-radius:16px;background:#ff5a36;color:#fff;font-weight:800;font-size:17px}
-#l-go:disabled{opacity:.6}
-#l-forgot{color:#fff;font-weight:700;font-size:15px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
-#l-ok{color:#d9ffe9;font-weight:700;min-height:0;margin-top:6px}
-#login small{display:block;margin-top:14px;opacity:.8;font-size:13px}
-#l-err{color:#ffe0d8;font-weight:700;min-height:1.4em;margin-top:10px}
-</style>
+
+<!-- ============ SIGN-IN SCREEN (js/features/auth.js) ============ -->
 <section id="login">
   <div>
     <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="22"/><circle cx="100" cy="100" r="78" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-dasharray="340 490" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="78" fill="none" stroke="#ff5a36" stroke-width="22" stroke-linecap="round" stroke-dasharray="1 490" stroke-dashoffset="-340" transform="rotate(-90 100 100)"/><text x="100" y="114" text-anchor="middle" font-size="44" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">70%</text></svg>
@@ -60,92 +39,45 @@ body.out #login{display:grid}body.out .app,body.out nav,body.out .fab{display:no
     <small>No email verification needed. Your tasks are private to your account.</small>
   </div>
 </section>
-<style>
-.hero{background:var(--pri);color:#fff;margin:0 -16px;padding:20px 20px 26px;border-radius:0 0 28px 28px;display:flex;gap:18px;align-items:center}
-.hero h1{font-size:32px;line-height:1.05;margin:0 0 6px;font-weight:800}
-.hero p{margin:0;opacity:.85;font-size:15px}
-.ring{flex:none;width:104px;height:104px;position:relative}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:800}
-.help{margin-top:10px;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;min-height:36px}
-.hero .stats{display:flex;gap:4px 14px;margin-top:12px;font-size:14px;flex-wrap:wrap}
-.hero .stats span b{display:block;font-size:18px}
-</style>
-<style>
-#admin{display:none;max-width:560px;margin:0 auto;padding:0 16px 40px}
-body.admin #admin{display:block}body.admin .app,body.admin nav,body.admin .fab{display:none!important}
-#admin .hero{display:block}
-.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
-.kp div{background:rgba(255,255,255,.16);border-radius:16px;padding:10px 12px}
-.kp b{display:block;font-size:26px;line-height:1.1}.kp span{font-size:13px;opacity:.9}
-.urow{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center}
-.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--pri)}
-.urow .u{flex:1}.urow .n{font-weight:800}.urow .e{color:var(--mut);font-size:14px;overflow-wrap:anywhere}
-.urow .m{text-align:right;font-size:13px;color:var(--mut);white-space:nowrap}
-.urow .m b{display:block;color:var(--ink);font-size:13px}
-.on-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:5px}
-</style>
+
+<!-- ============ ADMIN SCREEN (js/features/admin.js) ============ -->
 <section id="admin">
-  <div class="hero"><h1>Users</h1><p>Everyone who has signed in to Prep tracker.</p>
-    <div class="kp"><div><b id="a-total">0</b><span>total users</span></div><div><b id="a-today">0</b><span>active today</span></div><div><b id="a-week">0</b><span>active this week</span></div></div>
+  <div class="hero"><h1>Admin</h1><p>People using Prep tracker and their messages.</p>
+    <div class="kp"><div><b id="a-total">0</b><span>total users</span></div><div><b id="a-today">0</b><span>active today</span></div><div><b id="a-open">0</b><span>open messages</span></div></div>
   </div>
-  <label for="a-q" style="margin-top:18px">Search by name or email</label>
-  <input class="in" id="a-q" type="search" placeholder="Search">
+
   <h2>Messages <small id="m-count"></small></h2>
+  <div class="seg mtabs" id="m-tabs" role="tablist">
+    <label><input type="radio" name="mt" value="open" checked><span>Open <i id="mt-open"></i></span></label>
+    <label><input type="radio" name="mt" value="ack"><span>Acknowledged <i id="mt-ack"></i></span></label>
+    <label><input type="radio" name="mt" value="resolved"><span>Resolved <i id="mt-resolved"></i></span></label>
+    <label><input type="radio" name="mt" value="all"><span>All <i id="mt-all"></i></span></label>
+  </div>
   <div class="list" id="m-list"></div>
-  <h2>All users <small id="a-count"></small></h2>
-  <div class="list" id="a-list"></div>
-  <div class="msg" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:24px"><span>Signed in as <b>admin</b></span><button class="btn ghost" id="a-out">Sign out</button></div>
+
+  <h2>Users <small id="a-count"></small></h2>
+  <label for="a-q" class="sr">Search by name or email</label>
+  <input class="in" id="a-q" type="search" placeholder="Search by name or email">
+  <div class="list" id="a-list" style="margin-top:10px"></div>
+
+  <div class="msg row-end"><span>Signed in as <b>admin</b></span><button class="btn ghost" id="a-out">Sign out</button></div>
 </section>
+
+<!-- ============ TRACKER (js/features/views.js and friends) ============ -->
 <div class="app">
 <section class="hero" id="hero">
   <div style="flex:1">
     <h1 id="h-title">Today</h1>
     <p id="h-date"></p>
-    <button class="help" id="help-btn" type="button">Help &amp; feedback</button>
+    <button class="help" id="help-btn" type="button">Help &amp; feedback<span class="hdot" id="help-dot" hidden></span></button>
     <div class="stats"><span><b id="h-done">0m</b>logged</span><span><b id="h-plan">0m</b>planned</span><span><b id="h-streak">0</b>day streak</span></div>
   </div>
   <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="11"/><circle id="ring-arc" cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 264"/></svg><b id="ring-pct">0%</b></div>
 </section>
 
-<style>
-.timer{display:none;margin:14px 0 0;background:var(--hot);color:#fff;border-radius:18px;padding:12px 14px;align-items:center;gap:12px}
-.timer.on{display:flex}
-.timer .tt{flex:1;font-weight:700}
-.timer .tt small{display:block;font-weight:600;opacity:.85;font-size:13px}
-.timer .clock{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
-.timer button{background:#fff;color:var(--hot);border-radius:12px;padding:10px 14px;font-weight:800;min-height:44px}
-.msg{margin:16px 0 0;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--mut);font-size:15px}
-.msg:empty{display:none}
-</style>
 <div class="timer" id="timer"><div class="tt"><small>Timer running</small><span id="t-name"></span></div><span class="clock" id="t-clock">0:00</span><button id="t-stop">Stop</button></div>
 <div class="msg" id="msg">Connecting to your account…</div>
 
-<style>
-h2{font-size:20px;margin:24px 0 10px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
-h2 small{font-size:14px;color:var(--mut);font-weight:600}
-.list{display:grid;gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:12px}
-.card.done{opacity:.6}
-.card .main{flex:1;cursor:pointer}
-.card .t{font-weight:700;font-size:16px}
-.card.done .t{text-decoration:line-through}
-.card .sub{color:var(--mut);font-size:13px;margin:1px 0 7px}
-.bar{height:7px;border-radius:9px;background:var(--track);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:9px;background:var(--c,var(--pri));transition:width .3s}
-.bar.over i{background:var(--hot)}
-.ib{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--track);flex:none}
-.ib svg{width:20px;height:20px}
-.ib.chk.on{background:var(--ok);color:#fff}
-.ib.play.on{background:var(--hot);color:#fff}
-.tag{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
-.empty{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--mut)}
-.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
-.btn{min-height:44px;border-radius:14px;padding:10px 18px;font-weight:800;background:var(--pri);color:#fff}
-.btn.ghost{background:var(--track);color:var(--ink)}
-.btn.danger{background:transparent;color:var(--hot)}
-.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-</style>
 <main id="v-today">
   <h2>Today's tasks <small id="today-count"></small></h2>
   <div class="list" id="today-list"></div>
@@ -153,20 +85,6 @@ h2 small{font-size:14px;color:var(--mut);font-weight:600}
   <div class="list" id="limits-list"></div>
 </main>
 
-<style>
-.wk{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
-.wk button{min-height:44px;min-width:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
-.wk b{font-size:18px}
-.big{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
-.big .n{font-size:40px;font-weight:800;line-height:1.05}
-.big .n small{font-size:18px;color:var(--mut);font-weight:700}
-.rows{display:grid;gap:12px;margin-top:6px}
-.r .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px;gap:8px}
-.r .top span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
-.r.today .top span:first-child{font-weight:800;color:var(--pri)}
-.duo{position:relative;height:10px;border-radius:9px;background:var(--track);overflow:hidden}
-.duo i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--c,var(--pri))}
-</style>
 <main id="v-week" hidden>
   <div class="wk"><button id="wk-prev" aria-label="Previous week"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="wk-label"></b><button id="wk-next" aria-label="Next week"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="big"><div class="n" id="wk-total">0h</div><div style="color:var(--mut);font-size:14px" id="wk-sub"></div></div>
@@ -176,64 +94,23 @@ h2 small{font-size:14px;color:var(--mut);font-weight:600}
   <div class="big rows" id="wk-cats"></div>
 </main>
 
-<style>
-.tl .card .main{cursor:pointer}
-.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:88px;width:58px;height:58px;border-radius:20px;background:var(--hot);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(255,90,54,.4);z-index:5}
-.fab svg{width:26px;height:26px}
-</style>
 <main id="v-tasks" hidden>
   <h2>All tasks <small id="tasks-count"></small></h2>
   <div class="list tl" id="tasks-list"></div>
-  <div class="msg" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:24px"><span>Signed in as <b id="who"></b></span><button class="btn ghost" id="sign-out">Sign out</button></div>
+  <div class="msg row-end"><span>Signed in as <b id="who"></b></span><button class="btn ghost" id="sign-out">Sign out</button></div>
 </main>
 <button class="fab" id="fab" aria-label="Add task" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
 
-<style>
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:6}
-nav a{flex:1;max-width:180px;display:grid;justify-items:center;gap:2px;padding:6px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:700;border-radius:14px;min-height:52px}
-nav a svg{width:22px;height:22px}
-nav a.on{color:var(--pri)}
-</style>
 <nav>
   <a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg>Today</a>
   <a href="#week" data-v="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Week</a>
   <a href="#tasks" data-v="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Tasks</a>
 </nav>
 
-<style>
-.sheet{position:fixed;inset:0;background:rgba(5,8,15,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
-.sheet.on{display:flex}
-.panel{background:var(--card);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
-.panel h3{margin:0 0 14px;font-size:22px;font-weight:800}
-label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12px 0 6px}
-.in{width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:10px 12px;font-size:16px}
-.seg{display:flex;background:var(--track);border-radius:14px;padding:4px;gap:4px}
-.seg label{flex:1;margin:0;text-align:center}
-.seg input,.days input{position:absolute;opacity:0;pointer-events:none}
-.seg span{display:block;padding:9px;border-radius:11px;color:var(--mut);font-size:15px}
-.seg input:checked+span{background:var(--card);color:var(--ink)}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.days label{margin:0}
-.days span{display:grid;place-items:center;height:44px;border-radius:12px;background:var(--track);color:var(--mut);font-weight:800;font-size:14px}
-.days input:checked+span{background:var(--pri);color:#fff}
-.seg input:focus-visible+span,.days input:focus-visible+span{outline:2px solid var(--pri)}
-.dg{display:grid;gap:8px}
-.dr{display:grid;grid-template-columns:3.2em minmax(0,1fr) 10em;gap:8px;align-items:center}
-.dr span{font-weight:800;font-size:15px}
-.dr .in{min-height:44px;padding:8px 12px}
-.dr button{min-height:44px;border-radius:12px;background:var(--track);padding:0 12px;font-weight:700;font-size:14px;color:var(--pri);white-space:nowrap}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.check{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;font-weight:600;margin-top:14px}
-.check input{width:22px;height:22px;accent-color:var(--pri)}
-.acts{display:flex;gap:10px;margin-top:20px;align-items:center}
-.acts .btn:last-child{flex:1}
-.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
-.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.quick button{min-height:48px;border-radius:14px;background:var(--track);font-weight:800}
-.lg{font-size:34px;font-weight:800;margin:2px 0 4px}
-.lg small{font-size:16px;color:var(--mut)}
-</style>
+<!-- ============ SHEETS (pop-up panels) ============ -->
+
+<!-- Add / edit task (js/features/task-form.js) -->
 <div class="sheet" id="s-task" role="dialog" aria-modal="true" aria-labelledby="st-h">
 <form class="panel" id="f-task">
   <h3 id="st-h">New task</h3>
@@ -265,6 +142,7 @@ label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12px 
 </form>
 </div>
 
+<!-- Log time for a task (js/features/log-sheet.js) -->
 <div class="sheet" id="s-log" role="dialog" aria-modal="true" aria-labelledby="sl-h">
 <form class="panel" id="f-log">
   <h3 id="sl-h"></h3>
@@ -278,455 +156,25 @@ label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12px 
 </form>
 </div>
 
+<!-- Help & feedback (js/features/help.js) -->
 <div class="sheet" id="s-help" role="dialog" aria-modal="true" aria-labelledby="sh-h">
 <form class="panel" id="f-help">
   <h3 id="sh-h">Help &amp; feedback</h3>
-  <p class="hint" style="margin-top:0">Found a bug, have a question or an idea? Send it here and the app owner will read it.</p>
+  <p class="hint" style="margin-top:0">Found a bug, have a question or an idea? Send it here and the app owner will reply.</p>
   <label for="f-fb">Your message</label>
   <textarea class="in" id="f-fb" rows="4" maxlength="2000" placeholder="Tell us what happened or what you'd like"></textarea>
   <div class="acts"><button type="button" class="btn ghost" data-close>Close</button><button class="btn" type="submit" id="fb-send">Send</button></div>
+  <label>Your messages</label>
+  <div class="list" id="my-msgs"></div>
   <label>Other ways to reach us</label>
   <div class="links">
     <a href="mailto:rishi.srighakollapu@gmail.com?subject=Prep%20tracker">Email<small>rishi.srighakollapu@gmail.com</small></a>
   </div>
 </form>
 </div>
-<style>
-textarea.in{resize:vertical;min-height:110px;font:inherit}
-.links{display:grid;gap:8px}
-.links a{display:block;padding:12px 14px;border-radius:14px;background:var(--track);color:var(--pri);font-weight:800;text-decoration:none}
-.links small{display:block;color:var(--mut);font-weight:600;font-size:13px;overflow-wrap:anywhere}
-.fbrow{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.fbrow .top{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.fbrow .who{font-weight:800;overflow-wrap:anywhere}.fbrow .who small{display:block;color:var(--mut);font-weight:600;font-size:13px}
-.fbrow p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.fbrow button{min-height:40px;padding:0 12px;border-radius:12px;color:var(--hot);font-weight:800;font-size:14px;background:var(--track)}
-</style>
-<style>
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw}
-.toast.on{opacity:1}
-</style>
+
 <div class="toast" id="toast" role="status"></div>
 
-<script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import * as A from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-import * as F from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
-{
-const $=i=>document.getElementById(i);
-const CATS=[
- {k:'dsa',n:'DSA',c:'#2f5bff'},{k:'intern',n:'Internship',c:'#0f9d76'},{k:'cs',n:'CS fundamentals',c:'#8a5cf6'},
- {k:'sd',n:'System design',c:'#e08a00'},{k:'proj',n:'Projects',c:'#ff5a36'},{k:'reas',n:'Reasoning',c:'#0ea5b7'},
- {k:'content',n:'Content',c:'#e0457b'},{k:'club',n:'CSI / HackerRank',c:'#7c6f5b'},{k:'other',n:'Other',c:'#64748b'}];
-const CAT=Object.fromEntries(CATS.map((c,i)=>[c.k,{...c,i}]));
-const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const ORDER=[1,2,3,4,5,6,0];
-const PLAN=[
- {title:'DSA practice',cat:'dsa',mins:[180,135,135,135,135,135,180]},
- {title:'Internship work + sync',cat:'intern',mins:[0,195,195,195,195,195,0]},
- {title:'CS fundamentals',cat:'cs',mins:[120,60,60,60,60,60,0]},
- {title:'Projects (rebuild + learn)',cat:'proj',mins:[180,45,0,45,0,45,180]},
- {title:'System design / LLD',cat:'sd',mins:[0,0,45,0,45,0,90]},
- {title:'Reasoning',cat:'reas',mins:[0,20,20,20,20,20,0]},
- {title:'Insta content',cat:'content',mins:[0,30,30,30,30,30,120]},
- {title:'HackerRank ambassador',cat:'club',mins:[90,0,0,0,0,0,0]},
- {title:'Weekly review',cat:'other',mins:[30,0,0,0,0,0,0]},
- {title:'Social media',cat:'other',mins:[90,50,50,50,50,50,90],cap:true}];
-
-const OWNER='rishi.srighakollapu@gmail.com',ADMIN='admin@gmail.com';
-let profiles=[],msgs=[],curUser=null;
-let db=null,fs=null,uid=null,unsubs=[],email='',metaLoaded=false,seeding=false,tasks=[],tasksLoaded=false,logs={},meta={},view='today',weekOff=0,logTid=null,editId=null,tick=null;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
-const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-const fm=m=>{m=Math.round(m||0);if(m<60)return m+'m';const h=Math.floor(m/60),r=m%60;return r?h+'h '+r+'m':h+'h'};
-const today=()=>key(new Date());
-const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
-const ICON={
- play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
- stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>',
- chk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
-
-/* ---------- data helpers ---------- */
-const q={};
-function w(path,fn){q[path]=(q[path]||Promise.resolve()).then(fn).catch(e=>{console.warn(e);toast(e&&e.code==='resource-exhausted'?'Daily free limit reached. Try again tomorrow.':'Could not save. Check your connection.')});return q[path]}
-/* thin wrapper so the app code stays the same: users/{uid} (timer) · users/{uid}/tasks/{id} · users/{uid}/logs/{date} */
-const wrapDoc=r=>({id:r.id,
-  set:d=>F.setDoc(r,d),merge:d=>F.setDoc(r,d,{merge:true}),update:d=>F.updateDoc(r,d),delete:()=>F.deleteDoc(r),
-  onSnapshot:(n,e)=>F.onSnapshot(r,{includeMetadataChanges:true},s=>n({id:s.id,exists:s.exists(),data:()=>s.data(),metadata:s.metadata}),e),
-  collection:p=>wrapQ(F.collection(r,p))});
-const wrapQ=(c,cons=[])=>({doc:id=>wrapDoc(F.doc(c,id)),
-  orderBy:(f,d)=>wrapQ(c,[...cons,F.orderBy(f,d)]),limit:n=>wrapQ(c,[...cons,F.limit(n)]),
-  onSnapshot:(n,e)=>F.onSnapshot(cons.length?F.query(c,...cons):c,{includeMetadataChanges:true},s=>n({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()})),metadata:s.metadata}),e)});
-const tasksCol=()=>wrapQ(F.collection(fs,'users',uid,'tasks'));
-const metaRef=()=>wrapDoc(F.doc(fs,'users',uid));
-const logRef=k=>metaRef().collection('logs').doc(k);
-const minsOn=(t,d)=>{const k=key(d);if(t.once)return t.date===k?(t.mins||0):0;if((t.from&&k<t.from)||(t.until&&k>t.until))return 0;return t.mins?.[d.getDay()]||0};
-const sd=k=>parse(k).toLocaleDateString(undefined,{day:'numeric',month:'short'});
-const logged=(k,id)=>logs[k]?.m?.[id]||0;
-const isDone=(k,t)=>t.once?!!t.done:!!logs[k]?.d?.[t.id];
-
-function setLog(k,id,mins,done){
-  const cur=logs[k];const had=!!cur;
-  const nx={date:k,m:{...(cur?.m||{})},d:{...(cur?.d||{})}};
-  const patch={date:k};
-  if(mins!==undefined){nx.m[id]=Math.max(0,Math.round(mins));patch.m={[id]:nx.m[id]}}
-  if(done!==undefined){nx.d[id]=done;patch.d={[id]:done}}
-  logs[k]=nx;render();
-  w('log/'+k,()=>logRef(k).merge(had?patch:logs[k]));
-}
-const addMins=(id,n,k=today())=>setLog(k,id,logged(k,id)+n);
-
-/* ---------- timer ---------- */
-function startTimer(id){
-  const run=meta.timer;
-  if(run&&run.tid===id){stopTimer();return}
-  if(run)stopTimer(true);
-  meta={...meta,timer:{tid:id,start:Date.now()}};
-  w('meta',()=>metaRef().merge({timer:meta.timer}));render();
-}
-function stopTimer(silent){
-  const run=meta.timer;if(!run)return;
-  const mins=(Date.now()-run.start)/60000;
-  meta={...meta,timer:null};
-  w('meta',()=>metaRef().merge({timer:null}));
-  const t=tasks.find(x=>x.id===run.tid);
-  if(t&&mins>=0.5){addMins(run.tid,mins,key(new Date(run.start)));if(!silent)toast('Logged '+fm(mins)+' to '+t.title)}
-  else{render();if(!silent)toast('Under a minute, not logged')}
-}
-function drawTimer(){
-  const run=meta.timer,el=$('timer');
-  const t=run&&tasks.find(x=>x.id===run.tid);
-  el.classList.toggle('on',!!t);
-  clearInterval(tick);
-  if(!t)return;
-  $('t-name').textContent=t.title;
-  const up=()=>{const s=Math.max(0,Math.floor((Date.now()-run.start)/1000)),h=Math.floor(s/3600),m=Math.floor(s/60)%60;$('t-clock').textContent=(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
-  up();tick=setInterval(up,1000);
-}
-
-/* ---------- day maths ---------- */
-function dayStats(d){
-  const k=key(d);let plan=0,done=0;
-  for(const t of tasks){if(t.cap)continue;const m=minsOn(t,d);if(!m)continue;plan+=m;done+=isDone(k,t)?m:Math.min(m,logged(k,t.id))}
-  let total=0;for(const t of tasks)if(!t.cap)total+=logged(k,t.id);
-  return{plan,done,total,pct:plan?done/plan:0};
-}
-function streak(){
-  let n=0,d=new Date();
-  if(dayStats(d).pct<0.7)d=addDays(d,-1);
-  for(let i=0;i<365;i++,d=addDays(d,-1)){const s=dayStats(d);if(!s.plan)continue;if(s.pct>=0.7)n++;else break}
-  return n;
-}
-
-/* ---------- render ---------- */
-function card(t,k,mode){
-  const c=CAT[t.cat]||CAT.other,target=mode==='list'?0:minsOn(t,parse(k)),got=logged(k,t.id),done=isDone(k,t);
-  const running=meta.timer?.tid===t.id;
-  let sub,pct=0,over=false;
-  if(mode==='list'){sub=esc(c.n)+' · '+esc(sched(t))}
-  else if(t.cap){pct=target?got/target*100:0;over=got>target;sub=fm(got)+' of '+fm(target)+' max'+(over?' · over by '+fm(got-target):'')}
-  else{pct=done?100:target?got/target*100:(got?100:0);sub=esc(c.n)+' · '+fm(got)+(target?' / '+fm(target):'')+(t.once&&t.date<k?' · due '+esc(t.date):'')}
-  return '<div class="card'+(done&&mode!=='list'?' done':'')+'" data-id="'+esc(t.id)+'" style="--c:'+c.c+'">'+
-   '<div class="main" data-act="'+(mode==='list'?'edit':'log')+'"><div class="t"><span class="tag"></span>'+esc(t.title)+'</div><div class="sub">'+sub+'</div>'+
-   (mode==='list'?'':'<div class="bar'+(over?' over':'')+'"><i style="width:'+Math.min(100,pct).toFixed(1)+'%"></i></div>')+'</div>'+
-   (mode==='list'?'':'<button class="ib play'+(running?' on':'')+'" data-act="timer" aria-label="'+(running?'Stop':'Start')+' timer for '+esc(t.title)+'">'+(running?ICON.stop:ICON.play)+'</button>'+
-   (t.cap?'':'<button class="ib chk'+(done?' on':'')+'" data-act="done" aria-label="Mark '+esc(t.title)+' done" aria-pressed="'+done+'">'+ICON.chk+'</button>'))+'</div>';
-}
-function sched(t){
-  if(t.once)return'One-time · '+t.date+(t.mins?' · '+fm(t.mins):'');
-  const groups={};ORDER.forEach(d=>{const m=t.mins?.[d];if(m)(groups[m]=groups[m]||[]).push(d)});
-  const parts=Object.entries(groups).map(([m,ds])=>{
-    let lab=ds.length===7?'Daily':ds.join()==='1,2,3,4,5'?'Mon–Fri':ds.join()==='6,0'?'Sat–Sun':ds.map(d=>DN[d]).join(' ');
-    return lab+' '+fm(+m)});
-  const span=t.from?' · '+sd(t.from)+' to '+sd(t.until):t.until?' · until '+sd(t.until):'';
-  return (t.cap?'Limit · ':'')+(parts.join(' · ')||'No days set')+span;
-}
-function render(){
-  const now=new Date(),k=key(now);
-  $('h-date').textContent=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
-  const s=dayStats(now);
-  $('h-done').textContent=fm(s.total);$('h-plan').textContent=fm(s.plan);$('h-streak').textContent=streak();
-  const p=Math.round(s.pct*100);$('ring-pct').textContent=p+'%';$('ring-arc').setAttribute('stroke-dasharray',(Math.min(1,s.pct)*263.9).toFixed(1)+' 264');
-  drawTimer();
-  if(view==='today'){
-    const todayT=tasks.filter(t=>!t.cap&&(minsOn(t,now)>0||(t.once&&(t.date===k||(t.date<k&&!t.done))))).sort((a,b)=>(isDone(k,a)-isDone(k,b))||(CAT[a.cat]?.i??9)-(CAT[b.cat]?.i??9));
-    const caps=tasks.filter(t=>t.cap&&minsOn(t,now)>0);
-    $('today-count').textContent=todayT.length?todayT.filter(t=>isDone(k,t)).length+' of '+todayT.length+' done':'';
-    $('today-list').innerHTML=todayT.length?todayT.map(t=>card(t,k)).join(''):(tasksLoaded?emptyHTML():'');
-    $('limits-h').hidden=!caps.length;$('limits-list').innerHTML=caps.map(t=>card(t,k)).join('');
-  }
-  if(view==='tasks'){
-    const list=[...tasks].sort((a,b)=>(CAT[a.cat]?.i??9)-(CAT[b.cat]?.i??9)||a.title.localeCompare(b.title));
-    $('tasks-count').textContent=list.length?list.length+' tasks':'';
-    $('tasks-list').innerHTML=list.length?list.map(t=>card(t,k,'list')).join(''):(tasksLoaded?emptyHTML():'');
-  }
-  if(view==='week')renderWeek();
-  if(logTid)fillLog();
-}
-function emptyHTML(){return '<div class="empty"><b>No tasks yet</b>Load your placement prep plan (DSA, internship, fundamentals, projects and more) or add your own.<div class="row"><button class="btn" data-act="plan">Load my plan</button><button class="btn ghost" data-act="new">Add a task</button></div></div>'}
-function renderWeek(){
-  const now=new Date(),mon=addDays(now,-((now.getDay()+6)%7)+weekOff*7),k=key(now);
-  const sun=addDays(mon,6);
-  $('wk-label').textContent=weekOff===0?'This week':mon.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' – '+sun.toLocaleDateString(undefined,{day:'numeric',month:'short'});
-  $('wk-next').disabled=weekOff>=0;$('wk-next').style.opacity=weekOff>=0?.35:1;
-  let tot=0,plan=0;const cat={},days=[];
-  for(let i=0;i<7;i++){
-    const d=addDays(mon,i),dk=key(d),st=dayStats(d);tot+=st.total;plan+=st.plan;days.push({d,dk,st});
-    for(const t of tasks){if(t.cap)continue;const c=t.cat in CAT?t.cat:'other';cat[c]=cat[c]||{a:0,p:0};cat[c].a+=logged(dk,t.id);cat[c].p+=minsOn(t,d)}
-  }
-  $('wk-total').innerHTML=esc(fm(tot))+' <small>of '+esc(fm(plan))+' planned</small>';
-  $('wk-sub').textContent=plan?Math.round(tot/plan*100)+'% of your planned hours'+(weekOff===0?' so far':''):'No planned hours this week';
-  const mx=Math.max(1,...days.map(x=>Math.max(x.st.plan,x.st.total)));
-  $('wk-days').innerHTML=days.map(x=>'<div class="r'+(x.dk===k?' today':'')+'"><div class="top"><span>'+DN[x.d.getDay()]+' '+x.d.getDate()+'</span><span>'+fm(x.st.total)+' / '+fm(x.st.plan)+'</span></div><div class="duo" style="background:linear-gradient(90deg,var(--line) '+(x.st.plan/mx*100).toFixed(1)+'%,var(--track) 0)"><i style="width:'+(Math.min(x.st.total,mx)/mx*100).toFixed(1)+'%"></i></div></div>').join('');
-  const cs=CATS.filter(c=>cat[c.k]&&(cat[c.k].a||cat[c.k].p));
-  $('wk-cats').innerHTML=cs.length?cs.map(c=>{const v=cat[c.k];return'<div class="r" style="--c:'+c.c+'"><div class="top"><span><span class="tag"></span>'+esc(c.n)+'</span><span>'+fm(v.a)+' / '+fm(v.p)+'</span></div><div class="duo"><i style="width:'+(v.p?Math.min(100,v.a/v.p*100):v.a?100:0).toFixed(1)+'%"></i></div></div>'}).join(''):'<div style="color:var(--mut)">Nothing logged yet.</div>';
-}
-
-/* ---------- views ---------- */
-function go(){
-  const h=location.hash.slice(1);view=['today','week','tasks'].includes(h)?h:'today';
-  for(const v of['today','week','tasks'])$('v-'+v).hidden=v!==view;
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
-  $('fab').hidden=!db||!uid||view==='week';
-  $('h-title').textContent=view==='today'?'Today':view==='week'?'Your week':'Your tasks';
-  render();
-}
-addEventListener('hashchange',go);
-
-/* ---------- sheets ---------- */
-function openS(id){$(id).classList.add('on');setTimeout(()=>$(id).querySelector('input,button')?.focus(),50)}
-function closeS(id){$(id).classList.remove('on');if(id==='s-log')logTid=null}
-document.querySelectorAll('.sheet').forEach(s=>{s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeS(s.id)})});
-addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet.on').forEach(s=>closeS(s.id))});
-
-$('f-cat').innerHTML=CATS.map(c=>'<option value="'+c.k+'">'+esc(c.n)+'</option>').join('');
-const WE=d=>d===0||d===6;
-$('f-days').innerHTML=ORDER.map(d=>'<div class="dr"><span>'+DN[d]+'</span><input class="in" id="f-m'+d+'" type="number" min="0" max="900" step="5" inputmode="numeric" placeholder="Off" aria-label="'+DN[d]+' minutes"><button type="button" data-copy="'+d+'">'+(WE(d)?'Copy to weekend':'Copy to weekdays')+'</button></div>').join('');
-$('f-days').addEventListener('click',e=>{
-  const b=e.target.closest('[data-copy]');if(!b)return;
-  const d=+b.dataset.copy,v=$('f-m'+d).value;
-  (WE(d)?[6,0]:[1,2,3,4,5]).forEach(x=>$('f-m'+x).value=v);
-  toast(v&&+v?'Copied '+fm(+v)+' to '+(WE(d)?'Sat and Sun':'Mon to Fri'):'Cleared '+(WE(d)?'the weekend':'weekdays'));
-});
-const syncSpan=()=>{const s=$('f-span').value;$('f-spand').hidden=s==='always';$('f-fromw').hidden=s!=='range'};
-$('f-span').addEventListener('change',syncSpan);
-const tyR=()=>$('f-ty-r').checked;
-const syncTy=()=>{$('f-rep').hidden=!tyR();$('f-one').hidden=tyR()};
-$('f-ty-r').addEventListener('change',syncTy);$('f-ty-o').addEventListener('change',syncTy);
-
-function openTask(t){
-  editId=t?t.id:null;
-  $('st-h').textContent=t?'Edit task':'New task';$('f-del').hidden=!t;
-  $('f-title').value=t?.title||'';$('f-cat').value=t?.cat||'dsa';
-  $('f-ty-r').checked=!t?.once;$('f-ty-o').checked=!!t?.once;syncTy();
-  const m=t&&!t.once?t.mins:[0,0,0,0,0,0,0];
-  ORDER.forEach(d=>$('f-m'+d).value=m[d]||'');
-  $('f-cap').checked=!!t?.cap;
-  $('f-span').value=t?.from?'range':t?.until?'until':'always';
-  $('f-from').value=t?.from||today();$('f-until').value=t?.until||'';syncSpan();
-  $('f-date').value=t?.once?t.date:today();$('f-omin').value=t?.once&&t.mins?t.mins:'';
-  openS('s-task');
-}
-$('f-task').addEventListener('submit',e=>{
-  e.preventDefault();
-  const title=$('f-title').value.trim();if(!title)return;
-  const doc={kind:'task',title,cat:$('f-cat').value,updated:Date.now()};
-  if(tyR()){
-    doc.mins=[0,1,2,3,4,5,6].map(d=>Math.max(0,Math.round(+$('f-m'+d).value||0)));
-    if(!doc.mins.some(Boolean)){toast('Add minutes for at least one day');return}
-    doc.cap=$('f-cap').checked;
-    const sp=$('f-span').value,fr=$('f-from').value,un=$('f-until').value;
-    if(sp!=='always'&&!un){toast('Pick the end date');return}
-    if(sp==='range'&&(!fr||fr>un)){toast('Start date must be before the end date');return}
-    if(sp==='range')doc.from=fr;
-    if(sp!=='always')doc.until=un;
-  }else{
-    doc.once=true;doc.date=$('f-date').value||today();doc.mins=+$('f-omin').value||0;
-    const old=tasks.find(x=>x.id===editId);doc.done=!!old?.done;
-  }
-  const id=editId||('t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
-  const ex=tasks.findIndex(x=>x.id===id),nt={...doc,id};
-  if(ex>=0)tasks[ex]=nt;else tasks.push(nt);
-  w('task/'+id,()=>tasksCol().doc(id).set(doc));
-  closeS('s-task');$('f-task').reset();render();toast(editId?'Task updated':'Task added');
-});
-$('f-del').addEventListener('click',()=>{
-  const id=editId;if(!id)return;
-  if($('f-del').dataset.sure!=='1'){$('f-del').dataset.sure='1';$('f-del').textContent='Tap again to delete';setTimeout(()=>{$('f-del').dataset.sure='';$('f-del').textContent='Delete'},3000);return}
-  $('f-del').dataset.sure='';$('f-del').textContent='Delete';
-  if(meta.timer?.tid===id)stopTimer(true);
-  tasks=tasks.filter(x=>x.id!==id);w('task/'+id,()=>tasksCol().doc(id).delete());
-  closeS('s-task');render();toast('Task deleted');
-});
-
-function fillLog(){
-  const t=tasks.find(x=>x.id===logTid);if(!t){closeS('s-log');return}
-  const k=today(),got=logged(k,t.id),tg=minsOn(t,new Date());
-  $('sl-h').textContent=t.title;
-  $('l-now').innerHTML=esc(fm(got))+' <small>'+(tg?(t.cap?'of '+esc(fm(tg))+' max':'of '+esc(fm(tg))+' today'):'today')+'</small>';
-  const b=$('l-bar');b.style.setProperty('--c',(CAT[t.cat]||CAT.other).c);b.classList.toggle('over',!!t.cap&&got>tg);
-  b.firstChild.style.width=(tg?Math.min(100,got/tg*100):0)+'%';
-  if(document.activeElement!==$('f-logmin'))$('f-logmin').placeholder=Math.round(got);
-}
-document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{if(logTid)addMins(logTid,+b.dataset.add)}));
-$('f-log').addEventListener('submit',e=>{e.preventDefault();const v=$('f-logmin').value;if(v===''||!logTid)return;setLog(today(),logTid,+v);$('f-logmin').value='';toast('Saved')});
-$('l-edit').addEventListener('click',()=>{const t=tasks.find(x=>x.id===logTid);closeS('s-log');if(t)openTask(t)});
-
-/* ---------- actions ---------- */
-document.addEventListener('click',e=>{
-  const a=e.target.closest('[data-act]');if(!a)return;
-  const act=a.dataset.act,id=a.closest('[data-id]')?.dataset.id,t=tasks.find(x=>x.id===id);
-  if(act==='new')openTask();
-  if(act==='plan')loadPlan();
-  if(!t)return;
-  if(act==='edit')openTask(t);
-  if(act==='log'){logTid=t.id;fillLog();openS('s-log')}
-  if(act==='timer')startTimer(t.id);
-  if(act==='done'){
-    const k=today();
-    if(t.once){t.done=!t.done;w('task/'+t.id,()=>tasksCol().doc(t.id).update({done:t.done}));render()}
-    else setLog(k,t.id,undefined,!isDone(k,t));
-  }
-});
-$('fab').addEventListener('click',()=>openTask());
-$('t-stop').addEventListener('click',()=>stopTimer());
-$('wk-prev').addEventListener('click',()=>{weekOff--;renderWeek()});
-$('wk-next').addEventListener('click',()=>{if(weekOff<0){weekOff++;renderWeek()}});
-
-async function loadPlan(){
-  if(!tasksLoaded||tasks.length){toast('Your tasks are still loading');return}
-  const base=Date.now().toString(36);
-  PLAN.forEach((p,i)=>{const id='t'+base+i,doc={kind:'task',updated:Date.now(),cap:!!p.cap,...p};tasks.push({...doc,id});w('task/'+id,()=>tasksCol().doc(id).set(doc))});
-  render();toast('Plan loaded: '+PLAN.length+' tasks');
-}
-
-/* ---------- admin + user list ---------- */
-function writeProfile(u,name){
-  if(!u?.uid||!u.email||u.email.toLowerCase()===ADMIN)return;
-  const d={email:u.email,joined:Date.parse(u.metadata?.creationTime)||Date.now(),lastSeen:Date.now()};
-  const nm=name||u.displayName;if(nm)d.name=nm;
-  F.setDoc(F.doc(fs,'profiles',u.uid),d,{merge:true}).catch(e=>console.warn(e));
-}
-const ago=t=>{if(!t)return'never';const m=Math.round((Date.now()-t)/60000);if(m<2)return'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' h ago';const d=Math.round(h/24);return d===1?'yesterday':d+' days ago'};
-const dshort=t=>t?new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
-const AVC=['#2f5bff','#0f9d76','#8a5cf6','#e08a00','#ff5a36','#0ea5b7','#e0457b'];
-function renderAdmin(){
-  const q=$('a-q').value.trim().toLowerCase(),now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
-  $('a-total').textContent=profiles.length;
-  $('a-today').textContent=profiles.filter(p=>p.lastSeen>=t0).length;
-  $('a-week').textContent=profiles.filter(p=>p.lastSeen>=Date.now()-7*864e5).length;
-  const list=profiles.filter(p=>!q||(p.name||'').toLowerCase().includes(q)||(p.email||'').toLowerCase().includes(q));
-  $('a-count').textContent=list.length+(q?' found':'');
-  $('a-list').innerHTML=list.length?list.map(p=>{const nm=p.name||(p.email||'?').split('@')[0];
-    return '<div class="urow"><div class="av" style="background:'+AVC[(nm.charCodeAt(0)||0)%AVC.length]+'">'+esc(nm[0].toUpperCase())+'</div><div class="u"><div class="n">'+esc(nm)+'</div><div class="e">'+esc(p.email)+'</div></div><div class="m"><b>'+(p.lastSeen>=t0?'<span class="on-dot"></span>':'')+esc(ago(p.lastSeen))+'</b>joined '+esc(dshort(p.joined))+'</div></div>'}).join(''):'<div class="empty"><b>'+(q?'No match':'No users yet')+'</b>'+(q?'Try another name or email.':'People appear here after they sign in.')+'</div>';
-}
-$('a-q').addEventListener('input',renderAdmin);
-function renderMsgs(){
-  $('m-count').textContent=msgs.length?msgs.length+' total':'';
-  $('m-list').innerHTML=msgs.length?msgs.map(m=>'<div class="fbrow" data-mid="'+esc(m.id)+'"><div class="top"><div class="who">'+esc(m.name||(m.email||'').split('@')[0])+'<small>'+esc(m.email)+' · '+esc(ago(m.created))+'</small></div><button type="button" data-del="'+esc(m.id)+'">Delete</button></div><p>'+esc(m.text)+'</p></div>').join(''):'<div class="empty"><b>No messages yet</b>Messages sent from Help &amp; feedback show up here.</div>';
-}
-$('m-list').addEventListener('click',e=>{
-  const b=e.target.closest('[data-del]');if(!b)return;
-  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again';setTimeout(()=>{b.dataset.sure='';b.textContent='Delete'},3000);return}
-  F.deleteDoc(F.doc(fs,'feedback',b.dataset.del)).then(()=>toast('Message deleted')).catch(()=>toast('Could not delete'));
-});
-$('help-btn').addEventListener('click',()=>openS('s-help'));
-$('f-help').addEventListener('submit',async e=>{
-  e.preventDefault();const text=$('f-fb').value.trim();
-  if(!text){toast('Write a message first');return}
-  if(!curUser){toast('Sign in first');return}
-  $('fb-send').disabled=true;
-  try{
-    const d={uid:curUser.uid,email:curUser.email||'',text,created:Date.now()};if(curUser.displayName)d.name=curUser.displayName;
-    await F.setDoc(F.doc(F.collection(fs,'feedback')),d);
-    $('f-fb').value='';closeS('s-help');toast('Thanks! Your message was sent.');
-  }catch(err){console.warn(err);toast('Could not send. Check your connection.')}
-  $('fb-send').disabled=false;
-});
-
-/* ---------- boot ---------- */
-go();
-function start(){
-  $('msg').textContent='Loading your tasks…';
-  const slow=setTimeout(()=>{$('msg').textContent="Can't reach your saved data yet. It will load when you're back online."},10000);
-  let got=0;const ok=()=>{if(++got>=2){clearTimeout(slow);$('msg').textContent=''}};
-  const fail=e=>{console.warn(e);clearTimeout(slow);$('msg').textContent='Something went wrong loading your data. Reopen the app to try again.'};
-  let a=0,b=0;
-  unsubs.push(tasksCol().onSnapshot(s=>{
-    tasks=s.docs.filter(x=>x.data()?.kind==='task').map(x=>({...x.data(),id:x.id}));
-    if(!s.metadata.fromCache){tasksLoaded=true;if(!a++)ok()}
-    render();autoPlan();
-  },fail));
-  unsubs.push(metaRef().collection('logs').orderBy('date','desc').limit(400).onSnapshot(s=>{
-    logs={};s.docs.forEach(x=>{const v=x.data();if(v)logs[x.id]={date:v.date,m:{...(v.m||{})},d:{...(v.d||{})}}});
-    if(!s.metadata.fromCache&&!b++)ok();
-    render();
-  },fail));
-  unsubs.push(metaRef().onSnapshot(s=>{meta={...(s.data()||{})};if(!s.metadata.fromCache)metaLoaded=true;render();autoPlan()},()=>{}));
-}
-/* The owner's account gets the full schedule automatically, once, the first time it has no tasks. */
-function autoPlan(){
-  if(email!==OWNER||seeding||!tasksLoaded||!metaLoaded||tasks.length||meta.seeded)return;
-  seeding=true;loadPlan();
-  meta={...meta,seeded:true};w('meta',()=>metaRef().merge({seeded:true}));
-  toast('Your schedule is ready');
-}
-const AUTHMSG={'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with this email. Tap Create account.','auth/email-already-in-use':'This email already has an account. Tap Sign in.','auth/weak-password':'Password needs at least 6 characters.','auth/invalid-email':'That email address looks wrong.','auth/missing-password':'Enter your password.','auth/too-many-requests':'Too many tries. Wait a minute and try again.','auth/network-request-failed':'No internet connection. Try again.','auth/operation-not-allowed':'Email sign-in is not turned on in Firebase yet.','auth/missing-email':'Type your email first.'};
-const loginErr=e=>{console.warn(e);$('l-err').textContent=AUTHMSG[e?.code]||'Sign-in failed. Please try again.'};
-const syncMode=()=>{const up=$('lm-up').checked;$('l-name').hidden=!up;$('l-forgot').hidden=up;$('l-ok').textContent='';$('l-go').textContent=up?'Create account':'Sign in';$('l-pass').autocomplete=up?'new-password':'current-password';$('l-err').textContent=''};
-$('lm-in').addEventListener('change',syncMode);$('lm-up').addEventListener('change',syncMode);
-(async()=>{
-  let cfg=window.FIREBASE_CONFIG;
-  if(!cfg){try{const r=await fetch('/__/firebase/init.json');if(r.ok)cfg=await r.json()}catch(e){}}
-  if(!cfg){$('msg').textContent='Firebase is not connected yet. Deploy with "firebase deploy" (see README).';return}
-  const app=initializeApp(cfg);
-  const auth=A.getAuth(app);
-  try{fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){fs=F.getFirestore(app)}
-  $('l-forgot').addEventListener('click',async()=>{
-    $('l-err').textContent='';$('l-ok').textContent='';
-    const em=$('l-email').value.trim();
-    if(!em){$('l-err').textContent='Type your email above, then tap Forgot password.';$('l-email').focus();return}
-    $('l-forgot').disabled=true;
-    try{await A.sendPasswordResetEmail(auth,em);$('l-ok').textContent='If an account exists for '+em+', a reset link is on its way. Check your inbox and spam folder.'}
-    catch(err){if(err?.code==='auth/user-not-found')$('l-ok').textContent='If an account exists for '+em+', a reset link is on its way. Check your inbox and spam folder.';else loginErr(err)}
-    $('l-forgot').disabled=false;
-  });
-  $('l-form').addEventListener('submit',async e=>{
-    e.preventDefault();$('l-err').textContent='';
-    const em=$('l-email').value.trim(),pw=$('l-pass').value,up=$('lm-up').checked;
-    if(!em||!pw){$('l-err').textContent='Enter your email and password.';return}
-    $('l-go').disabled=true;
-    try{
-      if(up){const c=await A.createUserWithEmailAndPassword(auth,em,pw);const n=$('l-name').value.trim();if(n){await A.updateProfile(c.user,{displayName:n});$('who').textContent=n}writeProfile(c.user,n)}
-      else await A.signInWithEmailAndPassword(auth,em,pw);
-      $('l-pass').value='';
-    }catch(err){loginErr(err)}
-    $('l-go').disabled=false;
-  });
-  $('sign-out').addEventListener('click',()=>{if(meta.timer)stopTimer(true);A.signOut(auth)});
-  $('a-out').addEventListener('click',()=>A.signOut(auth));
-  A.onAuthStateChanged(auth,u=>{
-    unsubs.forEach(f=>f());unsubs=[];tasks=[];logs={};meta={};tasksLoaded=false;metaLoaded=false;seeding=false;logTid=null;
-    document.querySelectorAll('.sheet.on').forEach(x=>x.classList.remove('on'));
-    document.body.classList.remove('admin');profiles=[];msgs=[];curUser=u||null;
-    if(!u){uid=null;db=null;document.body.classList.add('out');go();return}
-    if((u.email||'').toLowerCase()===ADMIN){
-      uid=null;db=null;document.body.classList.remove('out');document.body.classList.add('admin');renderAdmin();
-      unsubs.push(F.onSnapshot(F.query(F.collection(fs,'profiles'),F.orderBy('lastSeen','desc')),s=>{profiles=s.docs.map(d=>({...d.data(),id:d.id}));renderAdmin()},e=>{console.warn(e);$('a-list').innerHTML='<div class="empty"><b>Could not load users</b>Check that the latest rules are deployed (firebase deploy).</div>'}));
-      renderMsgs();
-      unsubs.push(F.onSnapshot(F.query(F.collection(fs,'feedback'),F.orderBy('created','desc'),F.limit(200)),s=>{msgs=s.docs.map(d=>({...d.data(),id:d.id}));renderMsgs()},e=>{console.warn(e);$('m-list').innerHTML='<div class="empty"><b>Could not load messages</b>Deploy the latest rules with firebase deploy.</div>'}));
-      return;
-    }
-    writeProfile(u);
-    uid=u.uid;db=true;email=(u.email||'').toLowerCase();document.body.classList.remove('out');
-    $('who').textContent=u.displayName||u.email||'you';
-    start();go();
-  });
-})();
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
-}
-</script>
+<script type="module" src="/js/main.js"></script>
 </body>
 </html>

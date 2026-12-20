@@ -1,0 +1,25 @@
+/* Admin: users list and messages */
+#admin{display:none;max-width:560px;margin:0 auto;padding:0 16px 40px}
+body.admin #admin{display:block}body.admin .app,body.admin nav,body.admin .fab{display:none!important}
+#admin .hero{display:block}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.kp div{background:rgba(255,255,255,.16);border-radius:16px;padding:10px 12px}
+.kp b{display:block;font-size:26px;line-height:1.1}.kp span{font-size:13px;opacity:.9}
+.urow{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--pri)}
+.urow .u{flex:1}.urow .n{font-weight:800}.urow .e{color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+.urow .m{text-align:right;font-size:13px;color:var(--mut);white-space:nowrap}
+.urow .m b{display:block;color:var(--ink);font-size:13px}
+.on-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:5px}
+
+/* Message tabs and actions */
+.mtabs{overflow-x:auto;margin-bottom:12px}
+.mtabs label{flex:1 0 auto}
+.mtabs span{padding:9px 12px;font-size:14px;white-space:nowrap}
+.mtabs i{font-style:normal;opacity:.7;margin-left:2px}
+.mact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mact button{min-height:40px;padding:0 12px;border-radius:12px;background:var(--track);color:var(--ink);font-weight:800;font-size:14px}
+.mact button.primary{background:var(--pri);color:#fff}
+.mact button.danger{color:var(--hot);margin-left:auto}
+.rform{margin-top:10px}
+.rform .acts{margin-top:8px}

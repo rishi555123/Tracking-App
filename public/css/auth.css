@@ -1,0 +1,15 @@
+/* Sign-in screen */
+#login{display:none;min-height:100vh;gap:24px;background:var(--pri);color:#fff;padding:48px 24px calc(32px + env(safe-area-inset-bottom));align-content:space-between;justify-items:center;text-align:center}
+body.out #login{display:grid}body.out .app,body.out nav,body.out .fab{display:none!important}
+#login h1{font-size:40px;line-height:1.05;margin:12px 0 8px;font-weight:800}
+#login p{margin:0 auto;max-width:30ch;opacity:.9;font-size:17px}
+#login .art{width:min(40vw,150px)}
+#l-form{display:grid;gap:10px;width:min(100%,360px)}
+#l-form .seg{background:rgba(255,255,255,.18)}#l-form .seg span{color:#fff}#l-form .seg input:checked+span{background:#fff;color:var(--pri)}
+.lin{min-height:52px;border-radius:14px;border:0;padding:12px 16px;font-size:16px;background:#fff;color:#12141a}
+#l-go{min-height:56px;border-radius:16px;background:#ff5a36;color:#fff;font-weight:800;font-size:17px}
+#l-go:disabled{opacity:.6}
+#l-forgot{color:#fff;font-weight:700;font-size:15px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+#l-ok{color:#d9ffe9;font-weight:700;min-height:0;margin-top:6px}
+#login small{display:block;margin-top:14px;opacity:.8;font-size:13px}
+#l-err{color:#ffe0d8;font-weight:700;min-height:1.4em;margin-top:10px}

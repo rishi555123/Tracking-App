@@ -2,10 +2,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
+    // Must match ADMIN in public/js/config.js
     function isAdmin() { return signedIn() && request.auth.token.email == 'admin@gmail.com'; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
 
-    // Each signed-in user can read and write only their own tasks and logs.
-    // The admin cannot read these.
+    // ---------- Tracker data: private to each user (the admin cannot read it) ----------
     match /users/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
@@ -13,26 +14,40 @@ service cloud.firestore {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
 
-    // Name, email, joined date and last-active time of each user.
-    // Users write their own; only the admin can read everyone's.
+    // ---------- Profiles: name, email, joined, last active ----------
+    // Each user writes their own; only the admin can read everyone's.
     match /profiles/{uid} {
       allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
       allow write: if signedIn() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['name', 'email', 'joined', 'lastSeen'])
         && request.resource.data.email == request.auth.token.email;
     }
-    // Help & feedback messages: any signed-in user can send one as themselves;
-    // only the admin can read or delete them.
+
+    // ---------- Help & feedback messages ----------
     match /feedback/{id} {
+      // Any signed-in user can send a message as themselves. New messages start as "open".
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.email == request.auth.token.email
-        && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'text', 'created'])
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'text', 'created', 'status'])
+        && request.resource.data.get('status', 'open') == 'open'
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0
         && request.resource.data.text.size() <= 2000;
-      allow read, delete: if isAdmin();
+
+      // The admin sees every message; users see only their own.
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+
+      // The admin can acknowledge, reply and resolve.
+      // The sender can only mark the reply as read.
+      allow update: if (isAdmin() && changed().hasOnly(['status', 'reply', 'repliedAt', 'userSeen'])
+                        && request.resource.data.get('status', 'open') in ['open', 'ack', 'resolved'])
+                    || (signedIn() && resource.data.uid == request.auth.uid
+                        && changed().hasOnly(['userSeen']) && request.resource.data.userSeen == true);
+
+      allow delete: if isAdmin();
     }
+
     // Everything else is closed.
   }
 }
