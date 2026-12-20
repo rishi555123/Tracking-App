@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.email == 'admin@gmail.com'; }
+
+    // Each signed-in user can read and write only their own tasks and logs.
+    // The admin cannot read these.
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+    match /users/{uid}/{document=**} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Name, email, joined date and last-active time of each user.
+    // Users write their own; only the admin can read everyone's.
+    match /profiles/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'joined', 'lastSeen'])
+        && request.resource.data.email == request.auth.token.email;
+    }
+    // Help & feedback messages: any signed-in user can send one as themselves;
+    // only the admin can read or delete them.
+    match /feedback/{id} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'text', 'created'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 2000;
+      allow read, delete: if isAdmin();
+    }
+    // Everything else is closed.
+  }
+}
